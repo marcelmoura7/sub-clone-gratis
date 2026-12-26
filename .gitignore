@@ -1,0 +1,13 @@
+__pycache__/
+# Nunca suba gravações, vozes ou clones prontos: são o rosto e a voz de alguém.
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.npz
+*.bin
+*.legendas.json

@@ -1,0 +1,8 @@
+mediapipe
+numpy
+onnxruntime
+opencv-python-headless
+pillow
+scipy
+sherpa-onnx
+soundfile

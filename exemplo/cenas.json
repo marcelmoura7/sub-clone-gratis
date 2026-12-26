@@ -1,0 +1,5 @@
+[
+  {"inicio": 0, "fim": 2.5, "video": "apoio1.mp4", "clone": "cinza"},
+  {"inicio": 2.5, "fim": 6, "video": "apoio2.mp4", "video_inicio": 3, "foco": 0.4, "clone": null},
+  {"inicio": 6, "fim": 9, "video": "apoio3.mp4", "clone": "preto", "lado": "direita", "brilho": 0.5}
+]
