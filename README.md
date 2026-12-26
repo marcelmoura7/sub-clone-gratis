@@ -9,7 +9,7 @@ Você grava uma vez, de 1 a 3 minutos, olhando para a câmera. Depois, para cada
 ## O que esperar
 
 - Funciona bem **pequeno** e em **parte do vídeo**. Em tela cheia, os defeitos aparecem.
-- A boca fica parecida, não perfeita. Em três trechos de teste que o programa não tinha visto, a semelhança da abertura da boca com a gravação real foi de 0,73 em média (1,00 seria igual). A largura da boca ficou em 0,36, bem mais fraca.
+- A boca fica parecida, não perfeita. Em três trechos de teste que o programa não tinha visto, a semelhança da abertura da boca com a gravação real foi de 0,73 em média (1,00 seria igual). A largura da boca ficou em 0,36, bem mais fraca. Isso com 2 minutos de fala aproveitados; com só 31 segundos, a abertura caiu para 0,40.
 - A cabeça e o corpo só balançam de leve. Mãos e cenas novas não são geradas.
 - Óculos podem se deformar nas piscadas.
 - O programa não cria a voz. Use a sua, gravada, ou uma ferramenta de voz cuja licença permita o seu uso.

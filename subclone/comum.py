@@ -1,4 +1,5 @@
 """Medidas, pontos do rosto, download dos modelos e detector de rosto."""
+import atexit
 import os
 import sys
 import tarfile
@@ -60,6 +61,7 @@ def detector():
     from mediapipe.tasks.python import BaseOptions, vision
     d = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
         base_options=BaseOptions(model_asset_path=modelo('rosto.task'))))
+    atexit.register(d.close)
 
     def acha(rgb):
         import mediapipe as mp
@@ -77,6 +79,7 @@ def recorta_pessoa(bgr):
     from mediapipe.tasks.python import BaseOptions, vision
     s = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
         base_options=BaseOptions(model_asset_path=modelo('pessoa.tflite')), output_confidence_masks=True))
+    atexit.register(s.close)
     r = s.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)))
     m = 1 - np.squeeze(r.confidence_masks[0].numpy_view()).copy()
     m = cv2.resize(m, bgr.shape[1::-1], interpolation=cv2.INTER_CUBIC)
