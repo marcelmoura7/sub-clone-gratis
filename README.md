@@ -27,7 +27,7 @@ No Linux sem interface gráfica, instale também `libegl1` e `libgles2`. Na prim
 ## 1. Grave
 
 - De 1 a 3 minutos, falando normalmente, com frases variadas.
-- Celular apoiado, na altura dos olhos, olhando para a câmera.
+- Celular apoiado, na altura dos olhos, olhando para a câmera, com a cabeça e os ombros inteiros na imagem.
 - Luz de frente, fundo simples, sem mão passando na frente do rosto.
 - Um só plano, sem cortes, sem música e sem legenda na imagem.
 - Use o arquivo original do celular. Aplicativos de mensagem comprimem e podem desencontrar som e imagem (o programa tenta corrigir).

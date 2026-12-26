@@ -16,7 +16,7 @@ Os comandos rodam na pasta desta skill. Se só este arquivo estiver disponível,
 ## Passos
 
 1. Instale: `pip install -r requirements.txt` e ffmpeg (no Linux, também `libegl1 libgles2`).
-2. Peça uma gravação de 1 a 3 minutos: de frente, celular apoiado, luz de frente, sem cortes, sem música, arquivo original.
+2. Peça uma gravação de 1 a 3 minutos: de frente, cabeça e ombros inteiros na imagem, celular apoiado, luz de frente, sem cortes, sem música, arquivo original.
 3. Crie o clone uma vez: `python preparar.py gravacao.mp4 meu-clone --autorizo --auditar`. Olhe `meu-clone/confira.jpg`: olhos abertos, boca fechada, contorno limpo. Se não, repita com `--base SEGUNDO`.
 4. Leia a auditoria. Abertura perto de 0,7 é o esperado. Abaixo de 0,5, procure som e imagem desencontrados, música de fundo ou cabeça mexendo demais, e peça outra gravação.
 5. Prepare a voz já na velocidade final. O programa não cria voz; se usar uma ferramenta de voz, confira se a licença permite o uso.

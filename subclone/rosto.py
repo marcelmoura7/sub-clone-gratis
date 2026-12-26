@@ -50,6 +50,9 @@ class Clone:
         s.bocas = np.memmap(os.path.join(pasta, 'bocas.bin'), np.uint8, 'r')
         s.p, s.real, s.valido, s.pessoa, s.pos = z['p'], z['rosto'], z['valido'], z['pessoa'], z['pos']
         s.x0, s.y0 = z['canto']
+        # onde a gravação cortava a pessoa, a imagem some aos poucos em vez de esticar
+        v = cv2.erode((np.maximum.accumulate(s.valido, 0) > 250).astype(np.uint8), np.ones((49, 49)), borderValue=1)
+        s.pessoa = s.pessoa * cv2.GaussianBlur(v.astype(np.float32), (0, 0), 11)
         s.ilustrado = ilustrado
         p = s.p
         s.base = ilustra(s.real, poli(p[OVAL], s=4)) if ilustrado else s.real

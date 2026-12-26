@@ -99,12 +99,12 @@ class Montagem:
     def _enquadra(s):
         """Escala e posição: rosto discreto, sem mostrar onde a gravação acaba."""
         c = s._clone('preto')
-        ys, xs = np.where(c.valido > 250)
+        ys = np.where(c.valido > 250)[0]
         ex, ey = CENTRO_OLHOS
         k, oy = .42, QH * .36
         if (ys.max() - ey) * k < QH - oy + 8:
             k = min((QH - oy + 8) / max(ys.max() - ey, 1), .75)
-        return k, np.float32([[k, 0, QW / 2 - ex * k], [0, k, oy - ey * k]]), xs.min(), xs.max(), ys.max()
+        return np.float32([[k, 0, QW / 2 - ex * k], [0, k, oy - ey * k]])
 
     def _clone(s, visual):
         il = visual == 'amarelo'
@@ -115,7 +115,7 @@ class Montagem:
     def _caixa(s, n, visual):
         c = s._clone(visual)
         im, al = c.quadro(n)
-        k, M, x0, x1, y1 = s._enquadra
+        M = s._enquadra
         reduz = lambda i, b: cv2.warpAffine(cv2.GaussianBlur(i, (0, 0), .7), M, (QW, QH), flags=cv2.INTER_LINEAR, borderMode=b)
         gy, gx = np.mgrid[0:QH, 0:QW].astype(np.float32)
         r = reduz(im, cv2.BORDER_REPLICATE).astype(np.float32)
@@ -131,10 +131,6 @@ class Montagem:
                 ang = np.arctan2(gy - QH * .4, gx - QW / 2) + n / FPS * .05
                 R = np.hypot(gx - QW / 2, gy - QH * .4) / 400
                 b = np.stack([22 + 0 * R, 185 - 80 * R, 252 - 70 * R], 2) * (1 - .11 * np.clip(np.sin(ang * 18) * 8 + .5, 0, 1))[..., None]
-            # onde a gravação cortava o ombro, a imagem some aos poucos em vez de esticar
-            e0, e1 = QW / 2 + (x0 - CENTRO_OLHOS[0]) * k, QW / 2 + (x1 - CENTRO_OLHOS[0]) * k
-            a *= np.clip((gx - e0 - 2) / 24, 0, 1) if e0 > 0 else 1
-            a *= np.clip((e1 - gx - 2) / 24, 0, 1) if e1 < QW else 1
             r = r * a[..., None] + b * (1 - a[..., None])
         if s.selo:
             f = np.clip((gy - QH + 56) / 30, 0, 1)[..., None] * .55

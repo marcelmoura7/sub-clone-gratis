@@ -140,6 +140,7 @@ def main():
         parado = np.r_[9., np.linalg.norm(np.diff(np.nan_to_num(L[:, 1]), axis=0), axis=1)] / dist
         nota = (abs(lado - ml) + abs(cima - mc)) * 6 + np.clip(boca - .012, 0, 1) * 14 + np.clip(np.percentile(olho[ok], 70) - olho, 0, 1) * 25
         nota += parado * 8 - np.log(nit + 1) * .25
+        nota += np.clip(.6 * dist - np.nan_to_num(L[:, 10, 1]), 0, None) / dist * 10  # cabelo cortado no alto da imagem
         nota[~ok] = 1e9
         base = int(nota.argmin())
     quadro = None
